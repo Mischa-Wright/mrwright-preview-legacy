@@ -2081,8 +2081,13 @@ html[data-palette="d"] {
 /* Preview-only color switcher. Remove at launch. */
 .palette-preview {
   position: fixed;
-  left: 12px;
-  bottom: 12px;
+  right: 8px;
+  left: auto;
+  bottom: 62px;
+  flex-direction: column;
+  align-items: center;
+  width: 92px;
+  box-sizing: border-box;
   z-index: 80;
   display: flex;
   align-items: center;
@@ -2095,20 +2100,24 @@ html[data-palette="d"] {
   font-family: var(--font-sans);
 }
 .palette-preview__label {
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
+  font-size: 0.56rem;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   font-weight: 600;
   color: var(--ink-muted);
-  white-space: nowrap;
 }
 .palette-preview__swatches {
-  display: flex;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(2, 18px);
+  gap: 5px;
+  justify-content: center;
 }
 .palette-preview__swatch {
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   border: 1px solid rgba(var(--shade-rgb), 0.35);
   padding: 0;
@@ -2125,10 +2134,27 @@ html[data-palette="d"] {
 }
 @media (max-width: 640px) {
   .palette-preview {
-    left: 8px;
+    right: 8px;
+    left: auto;
     bottom: 8px;
     padding: 5px 7px;
     gap: 6px;
+    flex-direction: row;
+    width: auto;
+  }
+  .palette-preview__swatches {
+    display: flex;
+    gap: 6px;
+  }
+  .palette-preview__label {
+    white-space: nowrap;
+  }
+  /* Keep the preview color control in the bottom corner without covering the trust labels. */
+  .hero--kenburns {
+    height: calc(100svh - 28px);
+  }
+  .hero__credentials {
+    padding-bottom: 46px;
   }
   .palette-preview__label { font-size: 0.62rem; }
   .palette-preview__swatch { width: 20px; height: 20px; }
@@ -2136,4 +2162,12 @@ html[data-palette="d"] {
 
 .switcher__photo img[src*="couple-kitchen-plan"] {
   object-position: 68% 42%;
+}
+
+/* Keep the process hero crop on the couple's faces. */
+.hero--subpage .hero__media img[src*="couple-kitchen-plan"] {
+  object-position: 72% 12%;
+}
+.site-footer, footer {
+  padding-bottom: 4.5rem;
 }

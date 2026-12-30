@@ -12,7 +12,7 @@ Design preview for **Mischa Wright Insurance Agency** (Mr Wright Insures / Trust
 See `LICENSES.md` for full documentation of all photography used in this preview.
 
 ## Preview-only color switcher (remove at launch)
-A small **Preview: color** control sits in the bottom-left corner so Mischa can compare four palettes on the same layout:
+A small **Preview: color** control sits in the bottom-right corner so Mischa can compare four palettes on the same layout:
 - A Pine & Brass (default): ?palette=a
 - B Tahoe Blue & Sand: ?palette=b
 - C Sage & Cream: ?palette=c
