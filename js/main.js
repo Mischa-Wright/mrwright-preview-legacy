@@ -194,3 +194,16 @@
   })();
 
 })();
+
+/* Preview-only: alternate hero photo via ?hero=tahoe (remove at launch) */
+(function () {
+  try {
+    if (new URLSearchParams(location.search).get('hero') !== 'tahoe') return;
+    var pic = document.querySelector('img[src*="hero-tahoe-hike"]');
+    if (!pic) return;
+    var src = pic.parentElement.querySelector('source');
+    if (src) src.srcset = 'images/carson-valley-dawn-2400.webp 2400w, images/carson-valley-dawn-1440.webp 1440w, images/carson-valley-dawn-800.webp 800w';
+    pic.src = 'images/carson-valley-dawn.jpg';
+    pic.alt = 'Golden-hour light over the Lake Tahoe shoreline and pines';
+  } catch (e) {}
+})();
