@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=4">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"InsuranceAgency","name":"Mischa Wright Insurance Agency","alternateName":["Mr Wright Insures","Trusted LTC"],"description":"Independent, education-first long-term care insurance advisory. Nevada-based and licensed in all 50 states.","email":"Mischa@MrWrightInsures.com","areaServed":"United States","founder":{"@type":"Person","name":"Mischa Wright","jobTitle":"Founder & Long-Term Care Insurance Specialist, CLTC"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mischa Wright","jobTitle":"Founder & Long-Term Care Insurance Advisor, CLTC","worksFor":{"@type":"InsuranceAgency","name":"Mischa Wright Insurance Agency"},"email":"Mischa@MrWrightInsures.com"}</script>
 </head>
@@ -111,61 +111,76 @@
       </div>
     </section>
 
-    <!-- Who We Help — Editorial Photo Trio -->
-    <section class="section section--ivory">
+    <!-- Audience switcher — replaces the Who We Serve trio -->
+    <section class="section section--ivory audience-switcher" aria-labelledby="switcher-heading">
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="eyebrow">Who We Serve</div>
-            <h2 class="section-h2">Built for practical savers who want a <em>clear plan</em> before a crisis arrives.</h2>
+            <div class="eyebrow">Where Are You Starting From?</div>
+            <h2 class="section-h2" id="switcher-heading">Different seasons call for <em>different conversations.</em></h2>
           </div>
           <p class="lead">
-            Most families we advise are ages 50 to 70—debt-free savers who distrust sales pressure and simply want honest math on how to protect their spouse, their independence, and their legacy.
+            Choose the situation that sounds most like yours. Each path starts with plain talk, real numbers, and no pressure.
           </p>
         </div>
 
-        <div class="audience-grid">
-          <article class="audience-card">
-            <div class="audience-card__media">
-              <picture>
-    <source type="image/webp" srcset="images/couple-kitchen-plan-1600.webp 1600w, images/couple-kitchen-plan-1000.webp 1000w, images/couple-kitchen-plan-640.webp 640w" sizes="(max-width: 1024px) 100vw, 33vw">
-    <img src="images/couple-kitchen-plan.jpg" alt="A couple in their sixties reviewing retirement plans together over coffee at a warm wooden table with Sierra pines outside" decoding="async">
-  </picture>
+        <div class="switcher" data-audience-switcher>
+          <div class="switcher__tabs" role="tablist" aria-label="Choose your planning situation">
+              <button class="switcher__tab" type="button" role="tab" id="tab-us" aria-selected="true" aria-controls="panel-us" tabindex="0"
+                data-img-webp="images/couple-kitchen-plan-640.webp 640w, images/couple-kitchen-plan-1000.webp 1000w, images/couple-kitchen-plan-1600.webp 1600w"
+                data-img-src="images/couple-kitchen-plan.jpg"
+                data-img-alt="A couple in their sixties reviewing retirement plans together over coffee at a warm wooden table with Sierra pines outside">Planning for us</button>
+              <button class="switcher__tab" type="button" role="tab" id="tab-parents" aria-selected="false" aria-controls="panel-parents" tabindex="-1"
+                data-img-webp="images/daughter-father-walk-640.webp 640w, images/daughter-father-walk-1000.webp 1000w, images/daughter-father-walk-1600.webp 1600w"
+                data-img-src="images/daughter-father-walk.jpg"
+                data-img-alt="An adult daughter walking arm in arm with her father along a golden autumn tree-lined path">Worried about Mom or Dad</button>
+              <button class="switcher__tab" type="button" role="tab" id="tab-lived" aria-selected="false" aria-controls="panel-lived" tabindex="-1"
+                data-img-webp="images/porch-sunset-640.webp 640w, images/porch-sunset-1000.webp 1000w, images/porch-sunset-1600.webp 1600w"
+                data-img-src="images/porch-sunset.jpg"
+                data-img-alt="A couple in their sixties wrapped in a warm blanket on a timber porch watching sunset over the Sierra mountains">We&rsquo;ve been through it</button>
             </div>
-            <div class="audience-card__num">01 &middot; Couples Planning Ahead</div>
-            <h3 class="audience-card__title">Protect your spouse and your retirement math.</h3>
-            <p class="audience-card__body">
-              You worked decades to build financial peace. We compare self-funding, traditional coverage, and hybrid designs side by side so you can decide with clarity—never urgency.
-            </p>
-          </article>
+          <figure class="switcher__photo">
+            <picture>
+              <source data-switcher-webp type="image/webp" srcset="images/couple-kitchen-plan-640.webp 640w, images/couple-kitchen-plan-1000.webp 1000w, images/couple-kitchen-plan-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 48vw">
+              <img data-switcher-img src="images/couple-kitchen-plan.jpg" alt="A couple in their sixties reviewing retirement plans together over coffee at a warm wooden table with Sierra pines outside" decoding="async">
+            </picture>
+          </figure>
 
-          <article class="audience-card">
-            <div class="audience-card__media">
-              <picture>
-    <source type="image/webp" srcset="images/daughter-father-walk-1600.webp 1600w, images/daughter-father-walk-1000.webp 1000w, images/daughter-father-walk-640.webp 640w" sizes="(max-width: 1024px) 100vw, 33vw">
-    <img src="images/daughter-father-walk.jpg" alt="An adult daughter walking arm in arm with her father along a golden autumn tree-lined path" decoding="async">
-  </picture>
-            </div>
-            <div class="audience-card__num">02 &middot; Adult Children</div>
-            <h3 class="audience-card__title">Help your parents keep their options open.</h3>
-            <p class="audience-card__body">
-              When you’re starting to think about Mom and Dad’s next decade, a calm, plain-English review while health still permits can prevent impossible decisions later.
-            </p>
-          </article>
+          
 
-          <article class="audience-card">
-            <div class="audience-card__media">
-              <picture>
-    <source type="image/webp" srcset="images/porch-sunset-1600.webp 1600w, images/porch-sunset-1000.webp 1000w, images/porch-sunset-640.webp 640w" sizes="(max-width: 1024px) 100vw, 33vw">
-    <img src="images/porch-sunset.jpg" alt="A couple in their sixties wrapped in a warm blanket on a timber porch watching sunset over the Sierra mountains" style="object-position: center 20%;" decoding="async">
-  </picture>
+            <div class="switcher__panel" role="tabpanel" id="panel-us" aria-labelledby="tab-us" tabindex="0">
+              <h3>You built a solid retirement. Now stress-test the one gap Medicare skips.</h3>
+              <p>Most couples we serve are in their 50s and 60s, debt-free or nearly there, and skeptical of high-pressure insurance pitches. We&rsquo;ll walk through real care costs, compare traditional and hybrid policies in plain English, and help you decide whether transferring the risk&mdash;or self-insuring&mdash;fits your plan.</p>
+              <ul class="switcher__list">
+                <li>See how traditional, hybrid life/LTC, and asset-based policies actually compare</li>
+                <li>Check health eligibility discreetly before anyone submits an application</li>
+                <li>Explore State Partnership protection where available</li>
+              </ul>
+              <a class="text-link" href="long-term-care.html">Compare LTC options &rarr;</a>
             </div>
-            <div class="audience-card__num">03 &middot; Families Who’ve Lived It</div>
-            <h3 class="audience-card__title">You already know what care asks of a family.</h3>
-            <p class="audience-card__body">
-              If you watched a parent or grandparent go through extended care, you know how quickly choices narrow. Putting a plan in writing keeps loved ones as family, not full-time caregivers.
-            </p>
-          </article>
+
+            <div class="switcher__panel" role="tabpanel" id="panel-parents" aria-labelledby="tab-parents" tabindex="0" hidden>
+              <h3>Clear answers when you&rsquo;re helping aging parents plan ahead.</h3>
+              <p>Starting the care conversation with Mom or Dad is delicate. Whether they are in their late 60s or 70s, we help families understand what Medicare does and doesn&rsquo;t cover, what coverage options remain realistic based on age and health, and how to preserve dignity without rushing.</p>
+              <ul class="switcher__list">
+                <li>Understand what Medicare pays for&mdash;and where it stops</li>
+                <li>Honest pre-screening so parents don&rsquo;t waste time on dead-end applications</li>
+                <li>Calm, educational sessions you can attend together, at a time that fits your schedule</li>
+              </ul>
+              <a class="text-link" href="faq.html">Read the family FAQ &rarr;</a>
+            </div>
+
+            <div class="switcher__panel" role="tabpanel" id="panel-lived" aria-labelledby="tab-lived" tabindex="0" hidden>
+              <h3>If you&rsquo;ve watched a parent need care, you already know what&rsquo;s at stake.</h3>
+              <p>My own Opa lived with Parkinson&rsquo;s. When you&rsquo;ve lived through extended care as a family, you know the hardest part isn&rsquo;t just the monthly invoice&mdash;it&rsquo;s watching loved ones scramble without a plan. Putting coverage in place while you&rsquo;re healthy is a gift to your spouse and children.</p>
+              <ul class="switcher__list">
+                <li>Prioritize home care so you can stay in familiar surroundings longer</li>
+                <li>Coordinate benefits so your family manages care, not burnout</li>
+                <li>Work with an advisor who understands the personal side firsthand</li>
+              </ul>
+              <a class="text-link" href="about.html">Read Mischa&rsquo;s story &rarr;</a>
+            </div>
+          
         </div>
       </div>
     </section>
@@ -262,7 +277,7 @@
             <div class="step-card__num">01</div>
             <h3 class="step-card__title">The 15-Minute Intro</h3>
             <p class="step-card__body">
-              A plain-English video conversation about your goals, family care history, and retirement picture. You’ll leave knowing whether long-term care insurance even belongs in your plan.
+              A plain-English conversation about your goals, family care history, and retirement picture. You’ll leave knowing whether long-term care insurance even belongs in your plan.
             </p>
           </div>
 
