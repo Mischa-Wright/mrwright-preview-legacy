@@ -10,3 +10,12 @@ Design preview for **Mischa Wright Insurance Agency** (Mr Wright Insures / Trust
 
 ## Image Licensing
 See `LICENSES.md` for full documentation of all photography used in this preview.
+
+## Preview-only color switcher (remove at launch)
+A small **Preview: color** control sits in the bottom-left corner so Mischa can compare four palettes on the same layout:
+- A Pine & Brass (default): ?palette=a
+- B Tahoe Blue & Sand: ?palette=b
+- C Sage & Cream: ?palette=c
+- D Slate & Terracotta: ?palette=d
+
+The choice is stored in localStorage (mrw-palette) and can be shared with ?palette=a, ?palette=b, ?palette=c or ?palette=d. This control is preview-only and must be removed before launch.

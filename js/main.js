@@ -140,4 +140,57 @@
     });
   }
 
+
+  // Preview-only color switcher. Remove at launch.
+  (function () {
+    var palettes = [
+      { id: "a", name: "Pine & Brass", a: "#13251F", b: "#A68246" },
+      { id: "b", name: "Tahoe Blue & Sand", a: "#12324A", b: "#C4A574" },
+      { id: "c", name: "Sage & Cream", a: "#314036", b: "#EFE8D8" },
+      { id: "d", name: "Slate & Terracotta", a: "#2A333C", b: "#B85A3C" }
+    ];
+    function current() {
+      var p = document.documentElement.getAttribute("data-palette") || "a";
+      return /^[abcd]$/.test(p) ? p : "a";
+    }
+    var box = document.createElement("div");
+    function apply(id, updateUrl) {
+      if (id === "a") document.documentElement.removeAttribute("data-palette");
+      else document.documentElement.setAttribute("data-palette", id);
+      try { localStorage.setItem("mrw-palette", id); } catch (e) {}
+      if (updateUrl) {
+        var url = new URL(location.href);
+        url.searchParams.set("palette", id);
+        history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+      box.querySelectorAll(".palette-preview__swatch").forEach(function (btn) {
+        btn.setAttribute("aria-pressed", String(btn.getAttribute("data-palette-choice") === id));
+      });
+    }
+    box.className = "palette-preview";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "Preview: color");
+    var label = document.createElement("span");
+    label.className = "palette-preview__label";
+    label.textContent = "Preview: color";
+    var sw = document.createElement("div");
+    sw.className = "palette-preview__swatches";
+    palettes.forEach(function (p) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "palette-preview__swatch";
+      b.setAttribute("data-palette-choice", p.id);
+      b.setAttribute("aria-label", p.name);
+      b.title = p.name;
+      b.style.setProperty("--swatch-a", p.a);
+      b.style.setProperty("--swatch-b", p.b);
+      b.addEventListener("click", function () { apply(p.id, true); });
+      sw.appendChild(b);
+    });
+    box.appendChild(label);
+    box.appendChild(sw);
+    document.body.appendChild(box);
+    apply(current(), false);
+  })();
+
 })();

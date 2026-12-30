@@ -10,7 +10,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=4">
+    <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("palette");
+        var p = (q || localStorage.getItem("mrw-palette") || "a").toLowerCase();
+        if (!/^[abcd]$/.test(p)) p = "a";
+        if (q && /^[abcd]$/.test(q.toLowerCase())) localStorage.setItem("mrw-palette", p);
+        if (p !== "a") document.documentElement.setAttribute("data-palette", p);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css?v=5">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"InsuranceAgency","name":"Mischa Wright Insurance Agency","alternateName":["Mr Wright Insures","Trusted LTC"],"description":"Independent, education-first long-term care insurance advisory. Nevada-based and licensed in all 50 states.","email":"Mischa@MrWrightInsures.com","areaServed":"United States","founder":{"@type":"Person","name":"Mischa Wright","jobTitle":"Founder & Long-Term Care Insurance Specialist, CLTC"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mischa Wright","jobTitle":"Founder & Long-Term Care Insurance Advisor, CLTC","worksFor":{"@type":"InsuranceAgency","name":"Mischa Wright Insurance Agency"},"email":"Mischa@MrWrightInsures.com"}</script>
 </head>
@@ -82,7 +93,7 @@
       <div class="hero__media">
         <picture>
     <source type="image/webp" srcset="images/hero-tahoe-hike-2400.webp 2400w, images/hero-tahoe-hike-1440.webp 1440w, images/hero-tahoe-hike-800.webp 800w" sizes="100vw">
-    <img src="images/hero-tahoe-hike.jpg" alt="A couple in their sixties hiking together along a sunlit ridge overlooking Lake Tahoe and the snow-dusted Sierra Nevada" fetchpriority="high" decoding="async">
+    <img src="images/hero-tahoe-hike.jpg" alt="An older couple sitting together on a wooden bench, looking out across a mountain lake toward the peaks" fetchpriority="high" decoding="async">
   </picture>
       </div>
       <div class="hero__scrim" aria-hidden="true"></div>
@@ -129,20 +140,20 @@
               <button class="switcher__tab" type="button" role="tab" id="tab-us" aria-selected="true" aria-controls="panel-us" tabindex="0"
                 data-img-webp="images/couple-kitchen-plan-640.webp 640w, images/couple-kitchen-plan-1000.webp 1000w, images/couple-kitchen-plan-1600.webp 1600w"
                 data-img-src="images/couple-kitchen-plan.jpg"
-                data-img-alt="A couple in their sixties reviewing retirement plans together over coffee at a warm wooden table with Sierra pines outside">Planning for us</button>
+                data-img-alt="An older couple talking together at home">Planning for us</button>
               <button class="switcher__tab" type="button" role="tab" id="tab-parents" aria-selected="false" aria-controls="panel-parents" tabindex="-1"
                 data-img-webp="images/daughter-father-walk-640.webp 640w, images/daughter-father-walk-1000.webp 1000w, images/daughter-father-walk-1600.webp 1600w"
                 data-img-src="images/daughter-father-walk.jpg"
-                data-img-alt="An adult daughter walking arm in arm with her father along a golden autumn tree-lined path">Worried about Mom or Dad</button>
+                data-img-alt="An adult daughter and her older father looking through a photo album together at a table">Worried about Mom or Dad</button>
               <button class="switcher__tab" type="button" role="tab" id="tab-lived" aria-selected="false" aria-controls="panel-lived" tabindex="-1"
                 data-img-webp="images/porch-sunset-640.webp 640w, images/porch-sunset-1000.webp 1000w, images/porch-sunset-1600.webp 1600w"
                 data-img-src="images/porch-sunset.jpg"
-                data-img-alt="A couple in their sixties wrapped in a warm blanket on a timber porch watching sunset over the Sierra mountains">We&rsquo;ve been through it</button>
+                data-img-alt="An older couple sitting side by side at the shore of a clear mountain lake, facing the forested peaks">We&rsquo;ve been through it</button>
             </div>
           <figure class="switcher__photo">
             <picture>
               <source data-switcher-webp type="image/webp" srcset="images/couple-kitchen-plan-640.webp 640w, images/couple-kitchen-plan-1000.webp 1000w, images/couple-kitchen-plan-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 48vw">
-              <img data-switcher-img src="images/couple-kitchen-plan.jpg" alt="A couple in their sixties reviewing retirement plans together over coffee at a warm wooden table with Sierra pines outside" decoding="async">
+              <img data-switcher-img src="images/couple-kitchen-plan.jpg" alt="An older couple talking together at home" decoding="async">
             </picture>
           </figure>
 
@@ -190,7 +201,7 @@
       <div class="photo-band__media">
         <picture>
     <source type="image/webp" srcset="images/grandkids-dock-2400.webp 2400w, images/grandkids-dock-1440.webp 1440w, images/grandkids-dock-800.webp 800w" sizes="100vw">
-    <img src="images/grandkids-dock.jpg" alt="Grandparents in their sixties laughing with their grandchildren on a wooden dock over clear Lake Tahoe water" decoding="async">
+    <img src="images/grandkids-dock.jpg" alt="Grandparents and their granddaughters gathered around a table on a sunny porch" decoding="async">
   </picture>
       </div>
       <div class="photo-band__scrim" aria-hidden="true"></div>
@@ -457,7 +468,7 @@
       <div class="photo-band__media">
         <picture>
     <source type="image/webp" srcset="images/emerald-bay-2400.webp 2400w, images/emerald-bay-1440.webp 1440w, images/emerald-bay-800.webp 800w" sizes="100vw">
-    <img src="images/emerald-bay.jpg" alt="Emerald Bay on Lake Tahoe at golden hour with calm alpine water and Sierra peaks" decoding="async">
+    <img src="images/emerald-bay.jpg" alt="Lake Tahoe shoreline with clear water, granite boulders, and pine trees" decoding="async">
   </picture>
       </div>
       <div class="photo-band__scrim" aria-hidden="true"></div>

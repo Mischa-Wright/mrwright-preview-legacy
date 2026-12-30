@@ -10,7 +10,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=4">
+    <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("palette");
+        var p = (q || localStorage.getItem("mrw-palette") || "a").toLowerCase();
+        if (!/^[abcd]$/.test(p)) p = "a";
+        if (q && /^[abcd]$/.test(q.toLowerCase())) localStorage.setItem("mrw-palette", p);
+        if (p !== "a") document.documentElement.setAttribute("data-palette", p);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css?v=5">
   
 </head>
 <body>
@@ -80,7 +91,7 @@
       <div class="hero__media">
         <picture>
     <source type="image/webp" srcset="images/carson-valley-dawn-2400.webp 2400w, images/carson-valley-dawn-1440.webp 1440w, images/carson-valley-dawn-800.webp 800w" sizes="100vw">
-    <img src="images/carson-valley-dawn.jpg" alt="Calm Sierra Nevada dawn landscape representing security and stewardship" fetchpriority="high" decoding="async">
+    <img src="images/carson-valley-dawn.jpg" alt="Lake Tahoe shoreline with pine trees and mountains in warm late-day light" fetchpriority="high" decoding="async">
   </picture>
       </div>
       <div class="hero__scrim" aria-hidden="true"></div>

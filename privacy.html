@@ -10,7 +10,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=4">
+    <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("palette");
+        var p = (q || localStorage.getItem("mrw-palette") || "a").toLowerCase();
+        if (!/^[abcd]$/.test(p)) p = "a";
+        if (q && /^[abcd]$/.test(q.toLowerCase())) localStorage.setItem("mrw-palette", p);
+        if (p !== "a") document.documentElement.setAttribute("data-palette", p);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css?v=5">
   
 </head>
 <body>
